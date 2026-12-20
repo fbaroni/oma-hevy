@@ -4,6 +4,7 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -123,7 +124,7 @@ Item {
   readonly property color cardBg: Util.alpha(root.barForeground, 0.045)
   readonly property color track: Util.alpha(root.barForeground, 0.09)
   readonly property var muscleColors: [hevyBlue, hevySky, hevyGreen, hevyAmber, hevyViolet, hevyRose, faint]
-  readonly property color barForeground: bar ? bar.barForeground : Color.foreground
+  readonly property color barForeground: bar ? bar.barForeground : Commons.Color.foreground
   readonly property string fontFamily: bar ? bar.fontFamily : Style.font.family
 
   readonly property string firstName: {
@@ -394,7 +395,7 @@ Item {
       height: root.fullscreen ? parent.height / scale : baseH
       transformOrigin: Item.Center
       radius: root.fullscreen ? 0 : Math.max(8, Style.cornerRadius)
-      color: Color.popups.background
+      color: Commons.Color.popups.background
       border.width: 1
       border.color: Util.alpha(root.hevyBlue, 0.42)
 
@@ -2437,7 +2438,7 @@ Item {
         opened: root.confirmDisconnect
         message: "Disconnect Hevy? This deletes the local API key and cached dashboard. Your Hevy account is not touched."
         confirmText: "Disconnect"
-        background: Color.popups.background
+        background: Commons.Color.popups.background
         foreground: root.barForeground
         fontFamily: root.fontFamily
         onCanceled: root.confirmDisconnect = false
